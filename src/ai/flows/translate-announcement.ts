@@ -13,15 +13,13 @@ import {z} from 'genkit';
 
 const TranslateAnnouncementInputSchema = z.object({
   text: z.string().describe('The announcement text to translate.'),
-  targetLanguages: z
-    .array(z.string())
-    .describe('The list of target languages to translate the announcement into. Example: [\'en\', \'te\']'),
+  targetLanguage: z.string().describe('The target language to translate the announcement into. Example: \'en\', \'te\''),
 });
 
 export type TranslateAnnouncementInput = z.infer<typeof TranslateAnnouncementInputSchema>;
 
 const TranslateAnnouncementOutputSchema = z.object({
-  translations: z.record(z.string(), z.string()).describe('A map of language code to translated text.'),
+  translation: z.string().describe('The translated text.'),
 });
 
 export type TranslateAnnouncementOutput = z.infer<typeof TranslateAnnouncementOutputSchema>;
@@ -55,22 +53,12 @@ const translateAnnouncementFlow = ai.defineFlow(
     outputSchema: TranslateAnnouncementOutputSchema,
   },
   async input => {
-    const {text, targetLanguages} = input;
-    const translations: {[key: string]: string} = {};
-
-    for (const language of targetLanguages) {
-      try {
-        const {output} = await translatePrompt({
-          text: text,
-          targetLanguage: language,
-        });
-        translations[language] = output!.translation;
-      } catch (error: any) {
-        console.error(`Translation to ${language} failed:`, error);
-        translations[language] = `Translation to ${language} failed.`;
-      }
+    try {
+      const {output} = await translatePrompt(input);
+      return {translation: output!.translation};
+    } catch (error: any) {
+      console.error(`Translation to ${input.targetLanguage} failed:`, error);
+      return {translation: `Translation to ${input.targetLanguage} failed.`};
     }
-
-    return {translations};
   }
 );

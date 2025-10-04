@@ -6,7 +6,7 @@ import { Header } from '@/components/layout/header';
 
 export const metadata: Metadata = {
   title: 'GramaConnect',
-  description: 'Connecting villagers with their Panchayat.',
+  description: 'Village announcements and feedback platform.',
 };
 
 export default function RootLayout({

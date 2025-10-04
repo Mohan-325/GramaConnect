@@ -66,17 +66,17 @@ export default function AnnouncementCard({
         const [titleTranslation, contentTranslation] = await Promise.all([
           translateAnnouncement({
             text: announcement.title,
-            targetLanguages: [language],
+            targetLanguage: language,
           }),
           translateAnnouncement({
             text: announcement.content,
-            targetLanguages: [language],
+            targetLanguage: language,
           }),
         ]);
         
         setDisplayedText({
-          title: titleTranslation.translations[language] || announcement.title,
-          content: contentTranslation.translations[language] || announcement.content,
+          title: titleTranslation.translation || announcement.title,
+          content: contentTranslation.translation || announcement.content,
         });
       } catch (error) {
         console.error("Translation failed:", error);
