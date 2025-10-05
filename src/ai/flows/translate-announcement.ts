@@ -53,12 +53,7 @@ const translateAnnouncementFlow = ai.defineFlow(
     outputSchema: TranslateAnnouncementOutputSchema,
   },
   async input => {
-    try {
-      const {output} = await translatePrompt(input);
-      return {translation: output!.translation};
-    } catch (error: any) {
-      console.error(`Translation to ${input.targetLanguage} failed:`, error);
-      return {translation: `Translation to ${input.targetLanguage} failed.`};
-    }
+    const {output} = await translatePrompt(input);
+    return {translation: output!.translation};
   }
 );

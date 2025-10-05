@@ -22,10 +22,7 @@ export type TextToSpeechForAnnouncementsInput = z.infer<
 >;
 
 const TextToSpeechForAnnouncementsOutputSchema = z.object({
-  audioDataUri: z
-    .string()
-    .describe('The audio data URI in WAV format.')
-    .optional(),
+  audioDataUri: z.string().describe('The audio data URI in WAV format.'),
 });
 
 export type TextToSpeechForAnnouncementsOutput = z.infer<
@@ -53,32 +50,27 @@ const textToSpeechForAnnouncementsFlow = ai.defineFlow(
     const {language, text} = input;
     const voiceName = voiceMap[language] || 'Algenib';
 
-    try {
-      const {media} = await ai.generate({
-        model: 'googleai/gemini-2.5-flash-preview-tts',
-        config: {
-          responseModalities: ['AUDIO'],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: {voiceName: voiceName},
-            },
+    const {media} = await ai.generate({
+      model: 'googleai/gemini-2.5-flash-preview-tts',
+      config: {
+        responseModalities: ['AUDIO'],
+        speechConfig: {
+          voiceConfig: {
+            prebuiltVoiceConfig: {voiceName: voiceName},
           },
         },
-        prompt: text,
-      });
-      if (!media) {
-        throw new Error('No media returned from TTS model.');
-      }
-      const audioBuffer = Buffer.from(
-        media.url.substring(media.url.indexOf(',') + 1),
-        'base64'
-      );
-      const audioDataUri = 'data:audio/wav;base64,' + (await toWav(audioBuffer));
-      return {audioDataUri};
-    } catch (error: any) {
-      console.error('Error during TTS conversion:', error);
-      return {audioDataUri: undefined};
+      },
+      prompt: text,
+    });
+    if (!media) {
+      throw new Error('No media returned from TTS model.');
     }
+    const audioBuffer = Buffer.from(
+      media.url.substring(media.url.indexOf(',') + 1),
+      'base64'
+    );
+    const audioDataUri = 'data:audio/wav;base64,' + (await toWav(audioBuffer));
+    return {audioDataUri};
   }
 );
 
