@@ -2,10 +2,12 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import AnnouncementForm from "@/components/announcements/announcement-form";
+import AnnouncementList from "@/components/announcements/announcement-list";
 import { useAuth } from '@/context/auth-context';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ShieldAlert } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { PenSquare, ShieldAlert } from 'lucide-react';
+import Link from 'next/link';
 
 export default function AdminPage() {
     const { user } = useAuth();
@@ -21,7 +23,7 @@ export default function AdminPage() {
     // Render a loading/placeholder state while redirecting
     if (!user || user.role !== 'admin') {
         return (
-            <div className="container mx-auto max-w-2xl px-4 py-12 text-center">
+            <div className="container mx-auto max-w-4xl px-4 py-12 text-center">
                  <Card className="mt-8 shadow-lg">
                     <CardHeader>
                         <CardTitle className="font-headline flex items-center justify-center gap-2">
@@ -40,16 +42,24 @@ export default function AdminPage() {
     }
 
     return (
-        <div className="container mx-auto max-w-2xl px-4 py-12">
+        <div className="container mx-auto max-w-4xl px-4 py-12">
             <div className="text-center">
                 <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
                     Admin Dashboard
                 </h1>
                 <p className="mt-4 text-lg text-muted-foreground">
-                    Create and publish new announcements for the village.
+                    Manage all village announcements from here.
                 </p>
             </div>
-            <AnnouncementForm />
+             <div className="my-8 flex justify-end">
+                <Button asChild size="lg">
+                    <Link href="/admin/post">
+                        <PenSquare />
+                        Post New Announcement
+                    </Link>
+                </Button>
+            </div>
+            <AnnouncementList />
         </div>
     );
 }

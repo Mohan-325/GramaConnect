@@ -20,7 +20,7 @@ export default function Home() {
         </p>
       </section>
 
-      {user && (
+      {user?.role === 'villager' && (
          <div className="mb-8 flex justify-end">
             <Button asChild>
               <Link href="/admin/post">

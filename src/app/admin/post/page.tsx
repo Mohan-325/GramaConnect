@@ -12,14 +12,14 @@ export default function PostAnnouncementPage() {
     const router = useRouter();
 
     useEffect(() => {
-        // If the user is not logged in, redirect them.
-        if (!user) {
-            router.push('/login');
+        // If the user is not logged in or is not an admin, redirect them.
+        if (!user || user.role !== 'admin') {
+            router.push('/login/admin');
         }
     }, [user, router]);
 
     // Render a loading/placeholder state while redirecting
-    if (!user) {
+    if (!user || user.role !== 'admin') {
         return (
             <div className="container mx-auto max-w-2xl px-4 py-12 text-center">
                  <Card className="mt-8 shadow-lg">
@@ -31,7 +31,7 @@ export default function PostAnnouncementPage() {
                     </CardHeader>
                     <CardContent>
                         <p className="text-muted-foreground">
-                            You must be logged in to post an announcement. Redirecting to login...
+                            You must be an admin to post an announcement. Redirecting...
                         </p>
                     </CardContent>
                 </Card>
@@ -43,10 +43,10 @@ export default function PostAnnouncementPage() {
         <div className="container mx-auto max-w-2xl px-4 py-12">
             <div className="text-center">
                 <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
-                    Post an Announcement
+                    Create a New Announcement
                 </h1>
                 <p className="mt-4 text-lg text-muted-foreground">
-                    Share news or an update with the entire village.
+                    Share an update, news, or an alert with the entire village.
                 </p>
             </div>
             <AnnouncementForm />
