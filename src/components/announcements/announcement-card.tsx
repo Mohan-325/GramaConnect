@@ -20,6 +20,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { useLanguage } from '@/context/language-context';
 import { textToSpeechForAnnouncements } from '@/ai/flows/text-to-speech-for-announcements';
 import { translateAnnouncement } from '@/ai/flows/translate-announcement';
@@ -157,11 +158,13 @@ export default function AnnouncementCard({
       <CardHeader>
         <div className="flex items-start justify-between gap-4">
           <CardTitle
-            className={`font-headline text-2xl font-bold ${
-              isPending ? 'opacity-50' : ''
-            }`}
+            className='font-headline text-2xl font-bold'
           >
-            {isPending ? 'Translating...' : displayedText.title}
+            {isPending ? (
+                <Skeleton className="h-8 w-3/4" />
+            ) : (
+                displayedText.title
+            )}
           </CardTitle>
           {announcement.isEmergency && (
             <Badge variant="destructive" className="flex-shrink-0">
@@ -172,9 +175,17 @@ export default function AnnouncementCard({
         </div>
       </CardHeader>
       <CardContent>
-        <p className={`text-base text-muted-foreground ${isPending ? 'animate-pulse' : ''}`}>
-          {isPending ? '...' : displayedText.content}
-        </p>
+        {isPending ? (
+            <div className="space-y-2">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-2/3" />
+            </div>
+        ) : (
+            <p className='text-base text-muted-foreground'>
+                {displayedText.content}
+            </p>
+        )}
       </CardContent>
       <CardFooter className="flex items-center justify-between bg-muted/50 p-4">
         <span className="text-sm text-muted-foreground">{formattedDate}</span>
