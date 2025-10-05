@@ -16,7 +16,6 @@ import {
   PartyPopper,
   Info,
   Calendar,
-  Cross,
   Flower2,
 } from 'lucide-react';
 import { type Announcement, type AnnouncementCategory } from '@/lib/types';
@@ -58,8 +57,10 @@ const categoryColors: Record<AnnouncementCategory, string> = {
 
 export default function AnnouncementCard({
   announcement,
+  index,
 }: {
   announcement: Announcement;
+  index: number;
 }) {
   const { language } = useLanguage();
   const [isTranslating, startTransition] = useTransition();
@@ -82,6 +83,8 @@ export default function AnnouncementCard({
     }
 
     startTransition(async () => {
+       // Stagger the API call based on the card's index
+      await new Promise(resolve => setTimeout(resolve, index * 300));
       try {
         const result = await translateAnnouncement({
           title: announcement.title,
