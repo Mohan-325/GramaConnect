@@ -54,7 +54,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         <div className="grid min-h-screen w-full lg:grid-cols-[280px_1fr]">
             <aside className="hidden border-r bg-muted/40 lg:block">
                 <div className="flex h-full max-h-screen flex-col gap-2">
-                    <div className="flex h-16 items-center border-b px-6">
+                    <div className="flex h-20 items-center border-b px-6">
                          <span className="font-headline text-lg font-bold">Admin Panel</span>
                     </div>
                     <nav className="flex-1 px-4 py-4">

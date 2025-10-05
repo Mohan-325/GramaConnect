@@ -4,17 +4,91 @@ export const Logo = ({ className }: { className?: string }) => {
   return (
     <svg
       className={cn(className)}
-      viewBox="0 0 24 24"
-      fill="currentColor"
+      viewBox="0 0 200 150"
       xmlns="http://www.w3.org/2000/svg"
+      fill="currentColor"
     >
-        <path d="M12 2.5C9.24 2.5 6.5 3.58 4.5 5.5S0.5 11.24 0.5 14H2.5C2.5 11.88 3.37 9.85 4.8 8.42S8.33 6.5 10.5 6.5C12.67 6.5 14.7 7.37 16.13 8.8S18.5 11.83 18.5 14H20.5C20.5 11.24 18.5 6.5 12 6.5z" transform="translate(1.5, -1) scale(0.9)" />
-        <path d="M12 6.5C10.12 6.5 8.32 7.23 7 8.5C5.68 9.77 5 11.57 5 13.5H7C7 11.9 7.63 10.37 8.75 9.25S11.4 7.5 13 7.5S15.6 8.13 16.75 9.25S18 11.9 18 13.5H20C20 11.57 19.32 9.77 18 8.5C16.68 7.23 14.88 6.5 13 6.5z" transform="translate(0, 0) scale(0.9)" />
-        <path d="M15 11.5c0-1.1-.9-2-2-2s-2 .9-2 2 .9 2 2 2 2-.9 2-2z" transform="translate(-2, 0) scale(0.9)" />
-        <path d="M21.71,9.29l-9-9C12.53,0.11,12.28,0,12,0S11.47,0.11,11.29,0.29l-9,9C2.11,9.47,2,9.72,2,10v11c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C22,9.72,21.89,9.47,21.71,9.29z M12,3.41l7,7V21H5V10.41L12,3.41z"/>
-        <path d="M12,12c-1.66,0-3,1.34-3,3s1.34,3,3,3s3-1.34,3-3S13.66,12,12,12z M12,16c-0.55,0-1-0.45-1-1s0.45-1,1-1s1,0.45,1,1S12.55,16,12,16z"/>
-        <path d="M6,12c-1.66,0-3,1.34-3,3s1.34,3,3,3s3-1.34,3-3S7.66,12,6,12z M6,16c-0.55,0-1-0.45-1-1s0.45-1,1-1s1,0.45,1,1S6.55,16,6,16z"/>
-        <path d="M18,12c-1.66,0-3,1.34-3,3s1.34,3,3,3s3-1.34,3-3S19.66,12,18,12z M18,16c-0.55,0-1-0.45-1-1s0.45-1,1-1s1,0.45,1,1S18.55,16,18,16z"/>
+      <g transform="translate(0, -10)">
+        {/* Outer Circle */}
+        <circle cx="100" cy="65" r="60" fill="none" stroke="#669933" strokeWidth="4" />
+
+        {/* Path and Hills */}
+        <path d="M40 105 C60 90, 80 115, 100 100 C120 85, 140 100, 160 95" stroke="none" fill="#99CC66" />
+        <path d="M40 125 C70 110, 130 110, 160 125 L 160 95 C 140 100, 120 85, 100 100 C 80 115, 60 90, 40 105 Z" fill="#669933" />
+        <path d="M60 110 Q80 100, 100 110 T140 105" fill="none" stroke="white" strokeWidth="2.5" />
+
+        {/* Sun */}
+        <path d="M90 35 A10 10 0 0 1 110 35" fill="#FFA500" />
+
+        {/* Tree */}
+        <g stroke="#4B3A26" strokeWidth="4" fill="#4B3A26" strokeLinecap="round">
+            {/* Trunk */}
+            <path d="M100 105 V 70" />
+            {/* Branches */}
+            <path d="M100 75 L 80 60" />
+            <path d="M80 60 L 70 50" />
+            <path d="M80 60 L 90 50" />
+            <path d="M100 75 L 120 60" />
+            <path d="M120 60 L 110 50" />
+            <path d="M120 60 L 130 50" />
+            <path d="M100 85 L 85 75" />
+            <path d="M85 75 L 75 68" />
+            <path d="M100 85 L 115 75" />
+            <path d="M115 75 L 125 68" />
+        </g>
+
+        {/* Leaves and Fruits */}
+        <g>
+            {/* Fruits (Orange) */}
+            <circle cx="70" cy="45" r="3" fill="#FFA500" />
+            <circle cx="90" cy="45" r="3" fill="#FFA500" />
+            <circle cx="110" cy="45" r="3" fill="#FFA500" />
+            <circle cx="130" cy="45" r="3" fill="#FFA500" />
+            <circle cx="80" cy="55" r="3" fill="#FFA500" />
+            <circle cx="100" cy="55" r="3" fill="#FFA500" />
+            <circle cx="120" cy="55" r="3" fill="#FFA500" />
+            <circle cx="75" cy="65" r="3" fill="#FFA500" />
+            <circle cx="95" cy="65" r="3" fill="#FFA500" />
+            <circle cx="115" cy="65" r="3" fill="#FFA500" />
+            <circle cx="125" cy="65" r="3" fill="#FFA500" />
+            <circle cx="85" cy="75" r="3" fill="#FFA500" />
+            <circle cx="105" cy="75" r="3" fill="#FFA500" />
+
+            {/* Leaves (Green) */}
+            <circle cx="75" cy="50" r="2.5" fill="#669933" />
+            <circle cx="85" cy="50" r="2.5" fill="#669933" />
+            <circle cx="105" cy="50" r="2.5" fill="#669933" />
+            <circle cx="125" cy="50" r="2.5" fill="#669933" />
+            <circle cx="65" cy="55" r="2.5" fill="#669933" />
+            <circle cx="90" cy="60" r="2.5" fill="#669933" />
+            <circle cx="110" cy="60" r="2.5" fill="#669933" />
+            <circle cx="135" cy="55" r="2.5" fill="#669933" />
+            <circle cx="80" cy="70" r="2.5" fill="#669933" />
+            <circle cx="120" cy="70" r="2.5" fill="#669933" />
+             <circle cx="100" cy="40" r="2.5" fill="#669933" />
+        </g>
+      </g>
+      
+      {/* Text */}
+      <text x="10" y="145" fontFamily="PT Sans, sans-serif" fontSize="24" fontWeight="bold">
+        <tspan fill="#336633">Grama</tspan>
+        <tspan fill="#FFA500">C</tspan>
+        <tspan fill="#FFA500" dx="-4">
+          <tspan>o</tspan>
+        </tspan>
+        <tspan fill="#FFA500">nnect</tspan>
+      </text>
+      
+       {/* Inner circle in 'o' */}
+      <circle cx="118.5" cy="139" r="4" fill="none" stroke="#FFA500" strokeWidth="1" />
+      <circle cx="118.5" cy="139" r="2" fill="#FFA500" />
+
+      {/* Wifi icon */}
+      <g fill="none" stroke="#FFA500" strokeWidth="2" strokeLinecap="round">
+          <path d="M182 135 A 8 8 0 0 1 198 135" />
+          <path d="M185 139 A 4 4 0 0 1 195 139" />
+          <circle cx="190" cy="144" r="1" fill="#FFA500" stroke="none" />
+      </g>
     </svg>
   );
 };
