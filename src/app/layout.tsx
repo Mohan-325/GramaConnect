@@ -9,6 +9,7 @@ import { LanguageProvider } from '@/context/language-context';
 export const metadata: Metadata = {
   title: 'GramaConnect',
   description: 'Village announcements and feedback platform.',
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({
@@ -29,14 +30,19 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
           rel="stylesheet"
         />
+        <meta name="theme-color" content="#F59E0B" />
       </head>
       <body className="font-body antialiased">
         <Providers>
-          <div className="relative flex min-h-dvh w-full flex-col bg-background">
-            <Header />
-            <main className="flex-1">{children}</main>
-          </div>
-          <Toaster />
+          <AuthProvider>
+            <LanguageProvider>
+              <div className="relative flex min-h-dvh w-full flex-col bg-background">
+                <Header />
+                <main className="flex-1">{children}</main>
+              </div>
+              <Toaster />
+            </LanguageProvider>
+          </AuthProvider>
         </Providers>
       </body>
     </html>

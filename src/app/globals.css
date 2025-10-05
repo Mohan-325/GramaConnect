@@ -16,7 +16,7 @@
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 88 57% 34%; /* Earthy green */
+    --accent: 25 75% 47%; /* Earthy green */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
@@ -39,7 +39,7 @@
     --secondary-foreground: 0 0% 95%;
     --muted: 240 4% 16%;
     --muted-foreground: 240 4% 55%;
-    --accent: 88 57% 34%;
+    --accent: 25 75% 47%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
