@@ -6,6 +6,7 @@ import AnnouncementForm from "@/components/announcements/announcement-form";
 import { useAuth } from '@/context/auth-context';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ShieldAlert } from 'lucide-react';
+import { type User } from '@/lib/types';
 
 export default function PostAnnouncementPage() {
     const { user } = useAuth();
@@ -49,7 +50,7 @@ export default function PostAnnouncementPage() {
                     Share an update, news, or an alert with the entire village.
                 </p>
             </div>
-            <AnnouncementForm />
+            <AnnouncementForm userRole="admin" />
         </div>
     );
 }

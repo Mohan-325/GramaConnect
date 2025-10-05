@@ -21,7 +21,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { useToast } from '@/hooks/use-toast';
 import { ImageUp, Megaphone } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { type AnnouncementCategory } from '@/lib/types';
+import { type AnnouncementCategory, type User } from '@/lib/types';
 
 const announcementFormSchema = z.object({
   title: z
@@ -39,8 +39,13 @@ const announcementFormSchema = z.object({
 
 type AnnouncementFormValues = z.infer<typeof announcementFormSchema>;
 
-export default function AnnouncementForm() {
+const ALL_CATEGORIES: AnnouncementCategory[] = ['Information', 'Event', 'Celebration', 'Obituary', 'Emergency'];
+const VILLAGER_CATEGORIES: AnnouncementCategory[] = ['Information', 'Event', 'Celebration', 'Obituary'];
+
+
+export default function AnnouncementForm({ userRole }: { userRole: User['role'] }) {
     const { toast } = useToast();
+    const availableCategories = userRole === 'admin' ? ALL_CATEGORIES : VILLAGER_CATEGORIES;
 
     const form = useForm<AnnouncementFormValues>({
         resolver: zodResolver(announcementFormSchema),
@@ -53,6 +58,10 @@ export default function AnnouncementForm() {
     });
 
     function onSubmit(data: AnnouncementFormValues) {
+        if (userRole !== 'admin') {
+            data.isEmergency = false;
+        }
+
         console.log('New announcement created:', data);
         toast({
         title: 'Announcement Published!',
@@ -82,11 +91,9 @@ export default function AnnouncementForm() {
                                         </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            <SelectItem value="Information">Information</SelectItem>
-                                            <SelectItem value="Event">Event</SelectItem>
-                                            <SelectItem value="Celebration">Celebration</SelectItem>
-                                            <SelectItem value="Obituary">Obituary</SelectItem>
-                                            <SelectItem value="Emergency">Emergency</SelectItem>
+                                            {availableCategories.map((cat) => (
+                                                <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                                            ))}
                                         </SelectContent>
                                     </Select>
                                     <FormDescription>
@@ -161,29 +168,32 @@ export default function AnnouncementForm() {
                                 </FormItem>
                             )}
                         />
-                        <FormField
-                            control={form.control}
-                            name="isEmergency"
-                            render={({ field }) => (
-                                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
-                                    <div className="space-y-0.5">
+                        {userRole === 'admin' && (
+                             <FormField
+                                control={form.control}
+                                name="isEmergency"
+                                render={({ field }) => (
+                                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
+                                        <div className="space-y-0.5">
 
-                                        <FormLabel className="text-base">
-                                            Is this an Emergency Alert?
-                                        </FormLabel>
-                                        <FormDescription>
-                                            Mark this for urgent, village-wide notifications.
-                                        </FormDescription>
-                                    </div>
-                                    <FormControl>
-                                        <Switch
-                                            checked={field.value}
-                                            onCheckedChange={field.onChange}
-                                        />
-                                    </FormControl>
-                                </FormItem>
-                            )}
-                        />
+                                            <FormLabel className="text-base">
+                                                Is this an Emergency Alert?
+                                            </FormLabel>
+                                            <FormDescription>
+                                                Mark this for urgent, village-wide notifications.
+                                            </FormDescription>
+                                        </div>
+                                        <FormControl>
+                                            <Switch
+                                                checked={field.value}
+                                                onCheckedChange={field.onChange}
+                                                disabled={form.watch('category') !== 'Emergency'}
+                                            />
+                                        </FormControl>
+                                    </FormItem>
+                                )}
+                            />
+                        )}
                     </CardContent>
                     <CardFooter>
                         <Button type="submit" size="lg" className="w-full">
