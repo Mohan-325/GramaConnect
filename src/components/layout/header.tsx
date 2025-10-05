@@ -33,6 +33,7 @@ export function Header() {
       <div className="container flex h-20 items-center">
         <Link href="/" className="mr-auto flex items-center gap-2 font-headline text-xl font-bold">
           <Logo />
+          <span>GramaConnect</span>
         </Link>
         <div className="flex items-center gap-4">
           <Select

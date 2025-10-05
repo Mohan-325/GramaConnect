@@ -1,78 +1,14 @@
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 export function Logo({ className }: { className?: string }) {
     return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 200 200"
-            className={cn("h-12 w-12", className)}
-        >
-            <defs>
-                <clipPath id="a">
-                    <path d="M0 0h200v200H0z" />
-                </clipPath>
-            </defs>
-            <g clipPath="url(#a)">
-                <path
-                    fill="#3A522A"
-                    d="M100 190a90 90 0 1 0 0-180 90 90 0 0 0 0 180Zm0-8a82 82 0 1 0 0-164 82 82 0 0 0 0 164Z"
-                />
-                <path
-                    fill="#3A522A"
-                    d="M100 190a90 90 0 1 0-90-90h8a82 82 0 1 1 82 82Z"
-                />
-                <path
-                    fill="#3A522A"
-                    d="M189.5 100a89.5 89.5 0 0 1-179 0h8.1a81.4 81.4 0 0 0 162.8 0Z"
-                />
-                <path
-                    fill="#3A522A"
-                    d="M100 10a90 90 0 0 1 90 90h-8a82 82 0 1 0-164 0h-8a90 90 0 0 1 90-90Z"
-                />
-                <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M172 135.5c0 23.2-32.2 42-72 42s-72-18.8-72-42c0-23.2 23-44.5 53.5-44.5 13.7 0 26.2 3.6 36 9.4 12.3 7.2 24.5 19.8 24.5 35.1Z"
-                    fill="#3A522A"
-                />
-                <path
-                    d="m166.5 152.1-45-21.6c-13.3-6.4-28-6.4-41.3 0l-45 21.6c-4.4 2.1-7 6.6-6.5 11.4 1.3 11.5 24.6 20.4 54.3 20.4s53-8.9 54.3-20.4c.5-4.8-2.1-9.3-6.8-11.4Z"
-                    fill="#fff"
-                />
-                <path
-                    d="M141.5 61.5 125 58l-12 11-10.5-11-17 3.5-16.5-11-13 14 11 11.5-10.5 12 16.5 12 17-12 10.5 12 12-11.5 13-14-11-11.5 10.5-12z"
-                    fill="#fff"
-                />
-
-                <path
-                    d="M100.5 51.5 112 33l11.5 18.5-11.5 7-11.5-7z"
-                    fill="#233C64"
-                />
-                <path fill="#E6D9C5" d="M91 57h20v45H91z" />
-                <path
-                    d="M94.5 76a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM106.5 76a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
-                    fill="#233C64"
-                />
-                <path d="M101.5 102V91h10v11l-5 5.5-5-5.5z" fill="#E6D9C5" />
-                <path d="m111.5 91-10 11-10-11" fill="#233C64" />
-                <path
-                    d="M125 93a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM133 93a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"
-                    fill="#233C64"
-                />
-                <path
-                    d="m64 87-8 4.5V103h16v-11.5l-8-4.5z"
-                    fill="#66B34F"
-                />
-                <path d="M56 103h16v-6.5H56V103z" fill="#3D853A" />
-                <path d="M60 92h8v4h-8v-4z" fill="#fff" />
-                <path d="M60 76.5 64 71l4 5.5-4 4-4-4z" fill="#E4A53A" />
-                <path d="m76 83-12 7v12h24V90l-12-7z" fill="#233C64" />
-                <path d="M85.9 104.5 68 115l-18-10.5 18-10.5 17.9 10.5z" fill="#3D853A"/>
-                <path d="m142.5 86.5-6-15-6 15h12z" fill="#58A344" />
-                <path d="m154.5 94.5-6-15-6 15h12z" fill="#3D853A" />
-                <path d="m42.5 96.5-6-15-6 15h12z" fill="#58A344" />
-                <path d="m54.5 104.5-6-15-6 15h12z" fill="#3D853A" />
-            </g>
-        </svg>
+        <Image
+            src="/icon.jpg"
+            alt="GramaConnect Logo"
+            width={40}
+            height={40}
+            className={cn("rounded-full", className)}
+        />
     )
 }
