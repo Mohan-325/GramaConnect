@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useRef, useTransition } from 'react';
@@ -9,8 +10,16 @@ import {
   LoaderCircle,
   Pause,
   RefreshCcw,
+  Heart,
+  MessageSquare,
+  Share2,
+  PartyPopper,
+  Info,
+  Calendar,
+  Cross,
+  Flower2,
 } from 'lucide-react';
-import { type Announcement } from '@/lib/types';
+import { type Announcement, type AnnouncementCategory } from '@/lib/types';
 import {
   Card,
   CardContent,
@@ -24,10 +33,27 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useLanguage } from '@/context/language-context';
 import { textToSpeechForAnnouncements } from '@/ai/flows/text-to-speech-for-announcements';
 import { translateAnnouncement } from '@/ai/flows/translate-announcement';
+import { Separator } from '../ui/separator';
 
 type TranslationState = {
   title: string;
   content: string;
+};
+
+const categoryIcons: Record<AnnouncementCategory, React.ReactNode> = {
+    Information: <Info className="h-4 w-4" />,
+    Event: <Calendar className="h-4 w-4" />,
+    Celebration: <PartyPopper className="h-4 w-4" />,
+    Obituary: <Flower2 className="h-4 w-4" />,
+    Emergency: <AlertTriangle className="h-4 w-4" />,
+};
+
+const categoryColors: Record<AnnouncementCategory, string> = {
+    Information: 'bg-blue-500',
+    Event: 'bg-purple-500',
+    Celebration: 'bg-pink-500',
+    Obituary: 'bg-gray-500',
+    Emergency: 'bg-red-600',
 };
 
 export default function AnnouncementCard({
@@ -78,7 +104,6 @@ export default function AnnouncementCard({
   };
 
   useEffect(() => {
-    // When language or announcement changes, stop and clear any existing audio
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current = null;
@@ -156,23 +181,22 @@ export default function AnnouncementCard({
         </div>
       )}
       <CardHeader>
-        <div className="flex items-start justify-between gap-4">
-          <CardTitle
-            className='font-headline text-2xl font-bold'
-          >
+        <div className='flex items-center justify-between gap-2'>
+            <Badge className={`${categoryColors[announcement.category]} text-primary-foreground`}>
+                {categoryIcons[announcement.category]}
+                {announcement.category}
+            </Badge>
+             <span className="text-sm text-muted-foreground">{formattedDate}</span>
+        </div>
+        <CardTitle
+            className='font-headline text-2xl font-bold pt-2'
+        >
             {isPending ? (
                 <Skeleton className="h-8 w-3/4" />
             ) : (
                 displayedText.title
             )}
-          </CardTitle>
-          {announcement.isEmergency && (
-            <Badge variant="destructive" className="flex-shrink-0">
-              <AlertTriangle className="mr-2 h-4 w-4" />
-              Urgent
-            </Badge>
-          )}
-        </div>
+        </CardTitle>
       </CardHeader>
       <CardContent>
         {isPending ? (
@@ -187,35 +211,47 @@ export default function AnnouncementCard({
             </p>
         )}
       </CardContent>
-      <CardFooter className="flex items-center justify-between bg-muted/50 p-4">
-        <span className="text-sm text-muted-foreground">{formattedDate}</span>
-        <div className="flex items-center gap-2">
-            <Button
-                variant="outline"
-                size="icon"
-                onClick={translateContent}
-                disabled={isPending}
-                aria-label="Retry Translation"
-            >
-                <RefreshCcw className={isPending ? "animate-spin" : ""} />
-            </Button>
-            <Button
-            variant="outline"
-            size="icon"
-            onClick={handlePlayAudio}
-            disabled={isAudioLoading || isPending}
-            aria-label="Read announcement aloud"
-            >
-            {isAudioLoading ? (
-                <LoaderCircle className="animate-spin" />
-            ) : isAudioPlaying ? (
-                <Pause />
-            ) : (
-                <Volume2 />
-            )}
-            </Button>
-        </div>
+      <Separator />
+      <CardFooter className="grid grid-cols-3 divide-x p-0">
+          <Button variant="ghost" className="h-auto rounded-none p-3">
+              <Heart className="mr-2 h-5 w-5 text-red-500" />
+              Like ({announcement.likes ?? 0})
+          </Button>
+          <Button variant="ghost" className="h-auto rounded-none p-3">
+              <MessageSquare className="mr-2 h-5 w-5 text-blue-500" />
+              Comment ({announcement.comments ?? 0})
+          </Button>
+          <Button variant="ghost" className="h-auto rounded-none p-3">
+              <Share2 className="mr-2 h-5 w-5 text-green-500" />
+              Share ({announcement.shares ?? 0})
+          </Button>
       </CardFooter>
+      <div className="flex items-center justify-end gap-2 bg-muted/50 p-2">
+          <Button
+              variant="outline"
+              size="icon"
+              onClick={translateContent}
+              disabled={isPending}
+              aria-label="Retry Translation"
+          >
+              <RefreshCcw className={`h-5 w-5 ${isPending ? "animate-spin" : ""}`} />
+          </Button>
+          <Button
+          variant="outline"
+          size="icon"
+          onClick={handlePlayAudio}
+          disabled={isAudioLoading || isPending}
+          aria-label="Read announcement aloud"
+          >
+          {isAudioLoading ? (
+              <LoaderCircle className="h-5 w-5 animate-spin" />
+          ) : isAudioPlaying ? (
+              <Pause className="h-5 w-5" />
+          ) : (
+              <Volume2 className="h-5 w-5" />
+          )}
+          </Button>
+      </div>
     </Card>
   );
 }

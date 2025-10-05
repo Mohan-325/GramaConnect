@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -18,7 +19,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Megaphone } from 'lucide-react';
+import { ImageUp, Megaphone } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
+import { type AnnouncementCategory } from '@/lib/types';
 
 const announcementFormSchema = z.object({
   title: z
@@ -29,8 +32,8 @@ const announcementFormSchema = z.object({
     .string()
     .min(20, { message: 'Content must be at least 20 characters.' })
     .max(1000, { message: 'Content must not exceed 1000 characters.' }),
-  imageUrl: z.string().url({ message: 'Please enter a valid URL.' }).optional().or(z.literal('')),
-  imageHint: z.string().max(50, { message: 'Image hint must not exceed 50 characters.' }).optional(),
+  category: z.enum(['Information', 'Event', 'Celebration', 'Obituary', 'Emergency']),
+  image: z.any().optional(),
   isEmergency: z.boolean().default(false),
 });
 
@@ -44,8 +47,7 @@ export default function AnnouncementForm() {
         defaultValues: {
             title: '',
             content: '',
-            imageUrl: '',
-            imageHint: '',
+            category: 'Information',
             isEmergency: false,
         },
     });
@@ -67,6 +69,33 @@ export default function AnnouncementForm() {
                         <CardTitle className="font-headline">New Announcement</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-6">
+                        <FormField
+                            control={form.control}
+                            name="category"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Category</FormLabel>
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <FormControl>
+                                        <SelectTrigger>
+                                            <SelectValue placeholder="Select a category" />
+                                        </SelectTrigger>
+                                        </FormControl>
+                                        <SelectContent>
+                                            <SelectItem value="Information">Information</SelectItem>
+                                            <SelectItem value="Event">Event</SelectItem>
+                                            <SelectItem value="Celebration">Celebration</SelectItem>
+                                            <SelectItem value="Obituary">Obituary</SelectItem>
+                                            <SelectItem value="Emergency">Emergency</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                    <FormDescription>
+                                        Choose a category that best fits your announcement.
+                                    </FormDescription>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
                         <FormField
                             control={form.control}
                             name="title"
@@ -97,30 +126,36 @@ export default function AnnouncementForm() {
                                 </FormItem>
                             )}
                         />
-                        <FormField
-                            control={form.control}
-                            name="imageUrl"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Image URL (Optional)</FormLabel>
-                                    <FormControl>
-                                        <Input placeholder="https://example.com/image.jpg" {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
                          <FormField
                             control={form.control}
-                            name="imageHint"
+                            name="image"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Image Hint (Optional)</FormLabel>
+                                    <FormLabel>Image (Optional)</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="Two keywords, e.g. 'village meeting'" {...field} />
+                                        <div className="flex items-center gap-4">
+                                            <Input
+                                                type="file"
+                                                accept="image/*"
+                                                onChange={(e) => field.onChange(e.target.files ? e.target.files[0] : null)}
+                                                className="hidden"
+                                                id="image-upload"
+                                            />
+                                            <label
+                                                htmlFor="image-upload"
+                                                className="flex-1 cursor-pointer"
+                                            >
+                                                <Button type="button" variant="outline" asChild>
+                                                    <div className='flex w-full items-center justify-center'>
+                                                        <ImageUp />
+                                                        Upload Image
+                                                    </div>
+                                                </Button>
+                                            </label>
+                                        </div>
                                     </FormControl>
                                     <FormDescription>
-                                        Provide 1-2 keywords for the image to help with accessibility and search.
+                                        Upload a photo for your announcement (e.g., birthday, marriage).
                                     </FormDescription>
                                     <FormMessage />
                                 </FormItem>
@@ -132,9 +167,12 @@ export default function AnnouncementForm() {
                             render={({ field }) => (
                                 <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                                     <div className="space-y-0.5">
-                                        <FormLabel>Emergency Alert</FormLabel>
+
+                                        <FormLabel className="text-base">
+                                            Is this an Emergency Alert?
+                                        </FormLabel>
                                         <FormDescription>
-                                            Mark this as an urgent announcement.
+                                            Mark this for urgent, village-wide notifications.
                                         </FormDescription>
                                     </div>
                                     <FormControl>

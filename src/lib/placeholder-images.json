@@ -3,13 +3,13 @@
     {
       "id": "gram-sabha-meeting",
       "description": "Villagers attending a Gram Sabha meeting.",
-      "imageUrl": "https://images.unsplash.com/photo-1690960611657-f43de8b3f40b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx2aWxsYWdlJTIwbWVldGluZ3xlbnwwfHx8fDE3NTk1Njc3NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1555069855-e580a9adbf43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx2aWxsYWdlJTIwbWVldGluZ3xlbnwwfHx8fDE3NTk1Njc3NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "village meeting"
     },
     {
       "id": "health-camp",
       "description": "A doctor checking a patient at a village health camp.",
-      "imageUrl": "https://images.unsplash.com/photo-1663503538745-03bf451b4845?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoZWFsdGglMjBjYW1wfGVufDB8fHx8MTc1OTU2Nzc0MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1643215847836-44de0c0a1bee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoZWFsdGglMjBjYW1wfGVufDB8fHx8MTc1OTU2Nzc0MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "health camp"
     },
     {
@@ -21,8 +21,32 @@
     {
       "id": "farming-seminar",
       "description": "Farmers attending a seminar on modern agricultural techniques.",
-      "imageUrl": "https://images.unsplash.com/photo-1636738176887-8a89e64479d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmYXJtZXJzJTIwc2VtaW5hcnxlbnwwfHx8fDE3NTk1Njc3NDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1580912315211-3b28d442b19d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmYXJtZXJzJTIwc2VtaW5hcnxlbnwwfHx8fDE3NTk1Njc3NDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "farmers seminar"
+    },
+    {
+      "id": "birthday-celebration",
+      "description": "A family celebrating a birthday.",
+      "imageUrl": "https://images.unsplash.com/photo-1513151233558-d860c5398176?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmlydGhkYXklMjBjZWxlYnJhdGlvbnxlbnwwfHx8fDE3NTk1NTczMzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "birthday celebration"
+    },
+    {
+      "id": "marriage-celebration",
+      "description": "A village wedding ceremony.",
+      "imageUrl": "https://images.unsplash.com/photo-1727042451438-d219de847f82?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx2aWxsYWdlJTIwd2VkZGluZ3xlbnwwfHx8fDE3NTk2MzkyMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "village wedding"
+    },
+    {
+      "id": "sad-news",
+      "description": "A somber image representing an obituary or sad news.",
+      "imageUrl": "https://images.unsplash.com/photo-1758334587602-37bc6b7d4a33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb25kb2xlbmNlfGVufDB8fHx8MTc1OTYzOTIwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "condolence"
+    },
+    {
+      "id": "ration-distribution",
+      "description": "People gathered for ration distribution.",
+      "imageUrl": "https://images.unsplash.com/photo-1632689199201-bf222b1ee40f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyYXRpb24lMjBkaXN0cmlidXRpb258ZW58MHx8fHwxNzU5NjM5MjA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ration distribution"
     }
   ]
 }
