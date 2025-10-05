@@ -3,6 +3,8 @@ import './globals.css';
 import { Providers } from '@/components/providers';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/header';
+import { AuthProvider } from '@/context/auth-context';
+import { LanguageProvider } from '@/context/language-context';
 
 export const metadata: Metadata = {
   title: 'GramaConnect',
@@ -30,7 +32,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <Providers>
-          <div className="relative flex min-h-dvh w-full flex-col">
+          <div className="relative flex min-h-dvh w-full flex-col bg-background">
             <Header />
             <main className="flex-1">{children}</main>
           </div>

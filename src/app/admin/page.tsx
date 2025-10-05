@@ -14,7 +14,7 @@ export default function AdminPage() {
     useEffect(() => {
         // If the user is not logged in or is not an admin, redirect them.
         if (!user || user.role !== 'admin') {
-            router.push('/login');
+            router.push('/login/admin');
         }
     }, [user, router]);
 

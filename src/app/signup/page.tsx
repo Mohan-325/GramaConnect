@@ -1,93 +1,67 @@
-'use client';
-
-import * as React from 'react';
-import { Button } from '@/components/ui/button';
+import { Shield, Users } from 'lucide-react';
+import Link from 'next/link';
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { useAuth } from '@/context/auth-context';
-import { UserPlus } from 'lucide-react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { type User } from '@/lib/types';
 
-export default function SignupPage() {
-  const { login } = useAuth();
-  const router = useRouter();
-  const [role, setRole] = React.useState<User['role']>('villager');
-
-  const handleSignup = (e: React.FormEvent) => {
-    e.preventDefault();
-    // In a real app, you'd create a new user.
-    // Here, we'll just log in with the selected role.
-    login({ name: role === 'admin' ? 'Admin User' : 'New Villager', role });
-    router.push('/');
-  };
-
+export default function RoleSelectionSignupPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100 dark:bg-gray-900">
-      <Card className="w-full max-w-md">
-        <form onSubmit={handleSignup}>
-          <CardHeader className="text-center">
-            <CardTitle className="font-headline text-2xl">Create an Account</CardTitle>
-            <CardDescription>
-              Join the GramaConnect community.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">Full Name</Label>
-              <Input id="name" placeholder="Your Name" required />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="phone">Mobile Number</Label>
-              <Input
-                id="phone"
-                type="tel"
-                placeholder="+91 98765 43210"
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label>Select your role</Label>
-              <RadioGroup
-                defaultValue="villager"
-                className="flex gap-4 pt-2"
-                onValueChange={(value: User['role']) => setRole(value)}
-              >
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="villager" id="r-villager" />
-                  <Label htmlFor="r-villager">Villager</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="admin" id="r-admin" />
-                  <Label htmlFor="r-admin">Admin</Label>
-                </div>
-              </RadioGroup>
-            </div>
-          </CardContent>
-          <CardFooter className="flex flex-col gap-4">
-            <Button type="submit" className="w-full">
-              <UserPlus />
-              Sign Up
-            </Button>
-            <p className="text-center text-sm text-muted-foreground">
-              Already have an account?{' '}
-              <Link href="/login" className="font-medium text-primary hover:underline">
-                Sign In
-              </Link>
-            </p>
-          </CardFooter>
-        </form>
-      </Card>
+    <div className="container mx-auto flex min-h-[80vh] flex-col items-center justify-center px-4 py-12">
+      <div className="text-center">
+        <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
+          Join GramaConnect
+        </h1>
+        <p className="mt-4 text-lg text-muted-foreground">
+          Create an account by choosing your role.
+        </p>
+      </div>
+
+      <div className="mt-12 grid w-full max-w-2xl grid-cols-1 gap-8 md:grid-cols-2">
+        <Link href="/signup/admin" className="group">
+          <Card className="h-full transform-gpu transition-all duration-300 ease-in-out group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-primary/20">
+            <CardHeader className="items-center text-center">
+              <div className="rounded-full bg-primary/10 p-4 text-primary">
+                <Shield className="h-10 w-10" />
+              </div>
+              <CardTitle className="font-headline pt-4 text-2xl">
+                Admin Signup
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription className="text-center">
+                Register as an administrator to manage the platform.
+              </CardDescription>
+            </CardContent>
+          </Card>
+        </Link>
+        <Link href="/signup/villager" className="group">
+          <Card className="h-full transform-gpu transition-all duration-300 ease-in-out group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-accent/20">
+            <CardHeader className="items-center text-center">
+              <div className="rounded-full bg-accent/10 p-4 text-accent">
+                <Users className="h-10 w-10" />
+              </div>
+              <CardTitle className="font-headline pt-4 text-2xl">
+                Villager Signup
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription className="text-center">
+                Create an account to stay connected with your village community.
+              </CardDescription>
+            </CardContent>
+          </Card>
+        </Link>
+      </div>
+       <p className="mt-8 text-center text-sm text-muted-foreground">
+          Already have an account?{' '}
+          <Link href="/login" className="font-medium text-primary hover:underline">
+            Sign In
+          </Link>
+        </p>
     </div>
   );
 }
