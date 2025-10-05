@@ -31,7 +31,7 @@ export type TextToSpeechForAnnouncementsOutput = z.infer<
 
 const voiceMap: {[key: string]: string} = {
   en: 'Algenib',
-  te: 'Arcturus',
+  te: 'Rasalgethi', // Using a supported voice for Telugu
 };
 
 export async function textToSpeechForAnnouncements(
