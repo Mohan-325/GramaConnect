@@ -4,7 +4,7 @@ import AnnouncementList from '@/components/announcements/announcement-list';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { useAuth } from '@/context/auth-context';
-import { Send, PenSquare } from 'lucide-react';
+import { Send } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Home() {
@@ -19,17 +19,6 @@ export default function Home() {
           Stay updated with the latest news and notices in the village.
         </p>
       </section>
-
-      {user?.role === 'villager' && (
-         <div className="mb-8 flex justify-end">
-            <Button asChild>
-              <Link href="/admin/post">
-                <PenSquare />
-                Post Announcement
-              </Link>
-            </Button>
-        </div>
-      )}
 
       <AnnouncementList />
 
