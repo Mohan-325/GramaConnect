@@ -8,6 +8,7 @@ import {
   AlertTriangle,
   LoaderCircle,
   Pause,
+  RefreshCcw,
 } from 'lucide-react';
 import { type Announcement } from '@/lib/types';
 import {
@@ -34,7 +35,7 @@ export default function AnnouncementCard({
   announcement: Announcement;
 }) {
   const { language } = useLanguage();
-  const [isPending, startTransition] = useTransition();
+  const [isTranslating, startTransition] = useTransition();
   const [displayedText, setDisplayedText] = useState<TranslationState>({
     title: announcement.title,
     content: announcement.content,
@@ -44,39 +45,25 @@ export default function AnnouncementCard({
   const [isAudioPlaying, setAudioPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  useEffect(() => {
-    // When language or announcement changes, stop and clear any existing audio
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
-      setAudioPlaying(false);
-      setAudioLoading(false);
+  const translateContent = () => {
+    if (language === 'en') {
+      setDisplayedText({
+        title: announcement.title,
+        content: announcement.content,
+      });
+      return;
     }
 
     startTransition(async () => {
-      if (language === 'en') {
-        setDisplayedText({
-          title: announcement.title,
-          content: announcement.content,
-        });
-        return;
-      }
-      
       try {
-        const [titleTranslation, contentTranslation] = await Promise.all([
-          translateAnnouncement({
-            text: announcement.title,
-            targetLanguage: language,
-          }),
-          translateAnnouncement({
-            text: announcement.content,
-            targetLanguage: language,
-          }),
+        const [titleResult, contentResult] = await Promise.all([
+          translateAnnouncement({ text: announcement.title, targetLanguage: language }),
+          translateAnnouncement({ text: announcement.content, targetLanguage: language }),
         ]);
-        
+
         setDisplayedText({
-          title: titleTranslation.translation || announcement.title,
-          content: contentTranslation.translation || announcement.content,
+          title: titleResult.translation,
+          content: contentResult.translation,
         });
       } catch (error) {
         console.error("Translation failed:", error);
@@ -87,6 +74,17 @@ export default function AnnouncementCard({
         });
       }
     });
+  };
+
+  useEffect(() => {
+    // When language or announcement changes, stop and clear any existing audio
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+      setAudioPlaying(false);
+      setAudioLoading(false);
+    }
+    translateContent();
   }, [language, announcement]);
 
   const handlePlayAudio = async () => {
@@ -132,6 +130,8 @@ export default function AnnouncementCard({
     addSuffix: true,
   });
 
+  const isPending = isTranslating;
+
   return (
     <Card
       className={`overflow-hidden shadow-lg transition-all hover:shadow-xl ${
@@ -161,7 +161,7 @@ export default function AnnouncementCard({
               isPending ? 'opacity-50' : ''
             }`}
           >
-            {displayedText.title}
+            {isPending ? 'Translating...' : displayedText.title}
           </CardTitle>
           {announcement.isEmergency && (
             <Badge variant="destructive" className="flex-shrink-0">
@@ -172,27 +172,38 @@ export default function AnnouncementCard({
         </div>
       </CardHeader>
       <CardContent>
-        <p className={`text-base text-muted-foreground ${isPending ? 'opacity-50' : ''}`}>
-          {displayedText.content}
+        <p className={`text-base text-muted-foreground ${isPending ? 'animate-pulse' : ''}`}>
+          {isPending ? '...' : displayedText.content}
         </p>
       </CardContent>
       <CardFooter className="flex items-center justify-between bg-muted/50 p-4">
         <span className="text-sm text-muted-foreground">{formattedDate}</span>
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={handlePlayAudio}
-          disabled={isAudioLoading || isPending}
-          aria-label="Read announcement aloud"
-        >
-          {isAudioLoading ? (
-            <LoaderCircle className="animate-spin" />
-          ) : isAudioPlaying ? (
-            <Pause />
-          ) : (
-            <Volume2 />
-          )}
-        </Button>
+        <div className="flex items-center gap-2">
+            <Button
+                variant="outline"
+                size="icon"
+                onClick={translateContent}
+                disabled={isPending}
+                aria-label="Retry Translation"
+            >
+                <RefreshCcw className={isPending ? "animate-spin" : ""} />
+            </Button>
+            <Button
+            variant="outline"
+            size="icon"
+            onClick={handlePlayAudio}
+            disabled={isAudioLoading || isPending}
+            aria-label="Read announcement aloud"
+            >
+            {isAudioLoading ? (
+                <LoaderCircle className="animate-spin" />
+            ) : isAudioPlaying ? (
+                <Pause />
+            ) : (
+                <Volume2 />
+            )}
+            </Button>
+        </div>
       </CardFooter>
     </Card>
   );
