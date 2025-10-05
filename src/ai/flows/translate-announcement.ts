@@ -12,17 +12,27 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const TranslateAnnouncementInputSchema = z.object({
-  text: z.string().describe('The announcement text to translate.'),
-  targetLanguage: z.string().describe('The target language to translate the announcement into. Example: \'en\', \'te\''),
+  title: z.string().describe('The announcement title to translate.'),
+  content: z.string().describe('The announcement content to translate.'),
+  targetLanguage: z
+    .string()
+    .describe(
+      "The target language to translate the announcement into. Example: 'en', 'te'"
+    ),
 });
 
-export type TranslateAnnouncementInput = z.infer<typeof TranslateAnnouncementInputSchema>;
+export type TranslateAnnouncementInput = z.infer<
+  typeof TranslateAnnouncementInputSchema
+>;
 
 const TranslateAnnouncementOutputSchema = z.object({
-  translation: z.string().describe('The translated text.'),
+  translatedTitle: z.string().describe('The translated title.'),
+  translatedContent: z.string().describe('The translated content.'),
 });
 
-export type TranslateAnnouncementOutput = z.infer<typeof TranslateAnnouncementOutputSchema>;
+export type TranslateAnnouncementOutput = z.infer<
+  typeof TranslateAnnouncementOutputSchema
+>;
 
 export async function translateAnnouncement(
   input: TranslateAnnouncementInput
@@ -34,16 +44,24 @@ const translatePrompt = ai.definePrompt({
   name: 'translateAnnouncementPrompt',
   input: {
     schema: z.object({
-      text: z.string(),
+      title: z.string(),
+      content: z.string(),
       targetLanguage: z.string(),
     }),
   },
   output: {
-    schema: z.object({
-      translation: z.string(),
-    }),
+    schema: TranslateAnnouncementOutputSchema,
   },
-  prompt: `Translate the following text into {{targetLanguage}}:\n\n{{{text}}}`,
+  prompt: `Translate the following JSON object fields ('title' and 'content') into the language specified by 'targetLanguage'.
+
+Input:
+{
+  "title": "{{title}}",
+  "content": "{{content}}",
+  "targetLanguage": "{{targetLanguage}}"
+}
+
+Return a JSON object with the translated text in the 'translatedTitle' and 'translatedContent' fields.`,
 });
 
 const translateAnnouncementFlow = ai.defineFlow(
@@ -54,6 +72,6 @@ const translateAnnouncementFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await translatePrompt(input);
-    return {translation: output!.translation};
+    return output!;
   }
 );

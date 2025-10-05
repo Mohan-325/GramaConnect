@@ -83,17 +83,18 @@ export default function AnnouncementCard({
 
     startTransition(async () => {
       try {
-        const [titleResult, contentResult] = await Promise.all([
-          translateAnnouncement({ text: announcement.title, targetLanguage: language }),
-          translateAnnouncement({ text: announcement.content, targetLanguage: language }),
-        ]);
+        const result = await translateAnnouncement({
+          title: announcement.title,
+          content: announcement.content,
+          targetLanguage: language,
+        });
 
         setDisplayedText({
-          title: titleResult.translation,
-          content: contentResult.translation,
+          title: result.translatedTitle,
+          content: result.translatedContent,
         });
       } catch (error) {
-        console.error("Translation failed:", error);
+        console.error('Translation failed:', error);
         // Fallback to original text on error
         setDisplayedText({
           title: announcement.title,
