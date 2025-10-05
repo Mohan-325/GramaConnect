@@ -5,6 +5,7 @@ import {
   createContext,
   useContext,
   useState,
+  useEffect,
   type Dispatch,
   type ReactNode,
   type SetStateAction,
@@ -21,6 +22,20 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>('en');
+
+  useEffect(() => {
+    // This effect runs only on the client, after hydration
+    const storedLanguage = localStorage.getItem('grama-connect-language') as Language | null;
+    if (storedLanguage) {
+      setLanguage(storedLanguage);
+    }
+  }, []);
+
+  useEffect(() => {
+    // This effect runs whenever the language changes
+    localStorage.setItem('grama-connect-language', language);
+  }, [language]);
+
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage }}>
