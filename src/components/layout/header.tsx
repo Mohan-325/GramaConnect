@@ -22,7 +22,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { Logo } from '../logo';
 
 export function Header() {
   const { language, setLanguage } = useLanguage();
@@ -31,8 +30,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-20 items-center">
-        <Link href="/" className="mr-auto flex items-center gap-2">
-          <Logo className="h-24 w-auto text-primary" />
+        <Link href="/" className="mr-auto flex items-center gap-2 font-headline text-xl font-bold">
+          <span className="text-primary">Grama</span>
+          <span className="text-accent">Connect</span>
         </Link>
         <div className="flex items-center gap-4">
           <Select
