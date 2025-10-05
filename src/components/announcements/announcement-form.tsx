@@ -22,6 +22,7 @@ import { useToast } from '@/hooks/use-toast';
 import { ImageUp, Megaphone } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { type AnnouncementCategory, type User } from '@/lib/types';
+import { useRouter } from 'next/navigation';
 
 const announcementFormSchema = z.object({
   title: z
@@ -45,6 +46,7 @@ const VILLAGER_CATEGORIES: AnnouncementCategory[] = ['Information', 'Event', 'Ce
 
 export default function AnnouncementForm({ userRole }: { userRole: User['role'] }) {
     const { toast } = useToast();
+    const router = useRouter();
     const availableCategories = userRole === 'admin' ? ALL_CATEGORIES : VILLAGER_CATEGORIES;
 
     const form = useForm<AnnouncementFormValues>({
@@ -68,6 +70,12 @@ export default function AnnouncementForm({ userRole }: { userRole: User['role'] 
         description: 'The new announcement has been posted.',
         });
         form.reset();
+
+        if (userRole === 'admin') {
+            router.push('/admin/announcements');
+        } else {
+            router.push('/');
+        }
     }
 
     return (
