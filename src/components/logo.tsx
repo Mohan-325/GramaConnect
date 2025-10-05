@@ -5,7 +5,7 @@ export function Logo({ className }: { className?: string }) {
     return (
         <Image
             src="/icon.jpg"
-            alt="GramaConnect Logo"
+            alt="GramaConnect"
             width={40}
             height={40}
             className={cn("rounded-full", className)}
