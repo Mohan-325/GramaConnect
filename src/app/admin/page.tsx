@@ -1,65 +1,64 @@
+
 'use client';
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import AnnouncementList from "@/components/announcements/announcement-list";
-import { useAuth } from '@/context/auth-context';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PenSquare, ShieldAlert } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminPage() {
-    const { user } = useAuth();
-    const router = useRouter();
+    return (
+        <div className="container mx-auto max-w-7xl px-4 py-12">
+            <header className="mb-8">
+                <h1 className="font-headline text-4xl font-bold tracking-tight">
+                    Admin Dashboard
+                </h1>
+                <p className="mt-2 text-lg text-muted-foreground">
+                    Today’s notices, complaint summary, and quick actions.
+                </p>
+            </header>
 
-    useEffect(() => {
-        // If the user is not logged in or is not an admin, redirect them.
-        if (!user || user.role !== 'admin') {
-            router.push('/login/admin');
-        }
-    }, [user, router]);
-
-    // Render a loading/placeholder state while redirecting
-    if (!user || user.role !== 'admin') {
-        return (
-            <div className="container mx-auto max-w-4xl px-4 py-12 text-center">
-                 <Card className="mt-8 shadow-lg">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                 <Card>
                     <CardHeader>
-                        <CardTitle className="font-headline flex items-center justify-center gap-2">
-                            <ShieldAlert className="h-8 w-8 text-destructive" />
-                            Access Denied
-                        </CardTitle>
+                        <CardTitle>Today's Notices</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-muted-foreground">
-                            You must be an admin to view this page. Redirecting to login...
-                        </p>
+                        <p>No notices scheduled for today.</p>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle>Complaint Summary</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="space-y-2">
+                            <p>Total: 0</p>
+                            <p>Pending: 0</p>
+                            <p>Resolved: 0</p>
+                        </div>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle>Quick Actions</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex flex-col space-y-4">
+                        <Button asChild>
+                            <Link href="/admin/announcements/post">
+                                <PenSquare />
+                                New Announcement
+                            </Link>
+                        </Button>
+                        <Button asChild variant="destructive">
+                             <Link href="/admin/announcements/post?emergency=true">
+                                <ShieldAlert />
+                                New Emergency Alert
+                            </Link>
+                        </Button>
                     </CardContent>
                 </Card>
             </div>
-        );
-    }
-
-    return (
-        <div className="container mx-auto max-w-4xl px-4 py-12">
-            <div className="text-center">
-                <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
-                    Admin Dashboard
-                </h1>
-                <p className="mt-4 text-lg text-muted-foreground">
-                    Manage all village announcements from here.
-                </p>
-            </div>
-             <div className="my-8 flex justify-end">
-                <Button asChild size="lg">
-                    <Link href="/admin/post">
-                        <PenSquare />
-                        Post New Announcement
-                    </Link>
-                </Button>
-            </div>
-            <AnnouncementList />
         </div>
     );
 }
