@@ -57,21 +57,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                 <div className="flex h-full max-h-screen flex-col gap-2">
                     <div className="flex h-16 items-center border-b px-6">
                          <Link href="/" className="flex items-center gap-2 font-semibold">
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                className="h-6 w-6 text-primary"
-                            >
-                                <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                                <path d="M2 17l10 5 10-5" />
-                                <path d="M2 12l10 5 10-5" />
-                            </svg>
-                            <span className="font-headline text-lg font-bold">GramaConnect</span>
+                            <span className="font-headline text-lg font-bold">Admin Panel</span>
                         </Link>
                     </div>
                     <nav className="flex-1 px-4 py-4">
